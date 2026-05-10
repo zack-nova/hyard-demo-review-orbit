@@ -1,0 +1,60 @@
+package:
+    type: orbit
+    name: review
+name: Review Orbit
+description: Run lightweight review sweeps and record review notes.
+meta:
+    file: .harness/orbits/review.yaml
+    agents_template: |
+        Use the Review Orbit when a change needs a focused review sweep.
+
+        Read `docs/review.md` before reviewing. Prioritize concrete findings with file
+        references, then list residual risks or missing evidence. Do not approve or
+        reject work on behalf of a human reviewer.
+    humans_template: |
+        Review Orbit produces review notes for a change set.
+
+        Use it when you want an agent to inspect behavior, tests, docs, or release risk
+        before a human decision. The output should separate findings from open questions.
+    include_in_projection: true
+    include_in_write: true
+    include_in_export: true
+    include_description_in_orchestration: true
+capabilities:
+    commands:
+        paths:
+            include:
+                - commands/review/**/*.md
+    skills:
+        local:
+            paths:
+                include:
+                    - skills/review/*
+content:
+    - name: spec
+      role: rule
+      paths:
+        include:
+            - docs/review.md
+            - docs/review/**
+behavior:
+    scope:
+        projection_roles:
+            - meta
+            - subject
+            - rule
+            - process
+        write_roles:
+            - meta
+            - rule
+        export_roles:
+            - meta
+            - rule
+        orchestration_roles:
+            - meta
+            - rule
+            - process
+    orchestration:
+        include_orbit_description: true
+        materialize_agents_from_meta: true
+
